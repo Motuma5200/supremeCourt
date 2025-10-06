@@ -1,0 +1,41 @@
+/* Search.css */
+
+/* Container for the search bar */
+.search-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background-color: #f5f5f5;
+}
+
+/* Search input styling */
+.search-input {
+    width: 300px;
+    padding: 8px 12px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: #0078d4;
+}
+
+/* Search button styling */
+.search-button {
+    padding: 8px 16px;
+    border: none;
+    background-color: #0078d4;
+    color: #fff;
+    border-radius: 0 4px 4px 0;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.search-button:hover {
+    background-color: #005fa3;
+}
