@@ -1,31 +1,84 @@
-.navbar {
-    width: 100%;
-    background-color: #1a1a1a;
-    color: #fff;
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap');
+
+.navbar { 
+    background-color: #002b59; /* deep SCO-like blue */
+    color: #ffffff;
     display: flex;
     align-items: center;
-    padding: 0.5rem 2rem;
+    padding: 0.8rem 2rem;
     box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    font-family: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    backdrop-filter: saturate(120%) blur(6px);
+    transition: padding 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
 }
 
+
 .navbar-logo {
-    font-size: 1.5rem;
-    font-weight: bold;
+    /* two columns: logo image | title text (one row) */
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 10px;
+    font-weight: 700;
     margin-right: auto;
+}
+
+.navbar-logo img{
+    height: 40px; /* slightly smaller logo */
+    width: auto;
+    margin-right: 8px; /* tighten spacing */
+    border-radius: 8px; /* subtle rounding for navbar */
+    object-fit: contain;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.navbar-logo span{
+    line-height: 1;
+    font-size: 1.05rem;
+    vertical-align: middle;
+    color: #fff; /* white text on dark nav */
+    letter-spacing: 0.6px;
+    white-space: nowrap; /* keep on one line */
 }
 
 .navbar-links {
     display: flex;
+    justify-content: space-around; /* spread links evenly */
+    align-items: center;
     gap: 1.5rem;
+    flex: 0 0 40%; /* take reasonable space on the right */
+    margin-left: auto;
 }
 
-.navbar-link {
-    color: #fff;
+.links {
     text-decoration: none;
-    font-size: 1rem;
-    transition: color 0.2s;
+    color: #e6f0ff; /* light link color on dark bg */
+    padding: 8px 12px;
+    border-radius: 6px;
+    display: inline-block;
+    transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
 }
 
-.navbar-link:hover {
-    color: #ffd700;
+/* Hover and keyboard focus styles for nav links */
+.navbar-links a:hover,
+.navbar-links a:focus {
+    color: #ffffff;
+    background-color: rgba(255,255,255,0.08);
+    transform: translateY(-2px);
+    outline: none;
+}
+
+/* Active link hint (if you add active class later) */
+.navbar-links a.active {
+    color: #ffffff;
+    background-color: rgba(255,255,255,0.12);
+}
+
+li{
+    list-style: none;
+    text-decoration: none;
 }

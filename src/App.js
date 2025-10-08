@@ -4,6 +4,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import NavBar from './components/navBar/NavBar.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { AuthProvider } from './hooks/useAuth.jsx';
+import Footer from './components/footer/Footer.jsx';
 
 const Home = React.lazy(() => import('./pages/Home.jsx'));
 const Login = React.lazy(() => import('./pages/Login.jsx'));
@@ -42,6 +43,7 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
+          <Footer />
         </BrowserRouter>
       </AuthProvider>
     </div>

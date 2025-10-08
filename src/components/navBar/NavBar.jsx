@@ -1,22 +1,37 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import './NavBar.css';
+import logo from '../../assets/logo.ico'
 
 const NavBar = () => {
     return (
         <nav className="navbar">
             <div className="navbar-logo">
-                <Link to="/">Digital Library</Link>
+
+                <Link to="/" className='links'><img src= {logo} alt="Logo" />
+                <span>DIGITAL LIBRARY</span>
+                </Link>
+                
             </div>
             <ul className="navbar-links">
                 <li>
-                    <Link to="/cases">Cases</Link>
+                    <NavLink to="/" className={({isActive}) => isActive ? 'links active' : 'links'}>HOME</NavLink>
                 </li>
-                <li>
-                    <Link to="/judges">Judges</Link>
+
+                 <li>
+                    <NavLink to="/books" className={({isActive}) => isActive ? 'links active' : 'links'}>BOOKS</NavLink>
                 </li>
+                
                 <li>
-                    <Link to="/about">About</Link>
+                    <NavLink to="/cases" className={({isActive}) => isActive ? 'links active' : 'links'}>CASES</NavLink>
+                </li>
+
+                <li>
+                    <NavLink to="/judges" className={({isActive}) => isActive ? 'links active' : 'links'}>JUDGES</NavLink>
+                </li>
+             
+                <li>
+                    <NavLink to="/about" className={({isActive}) => isActive ? 'links active' : 'links'}>ABOUT</NavLink>
                 </li>
             </ul>
         </nav>
