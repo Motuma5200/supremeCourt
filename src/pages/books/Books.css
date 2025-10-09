@@ -1,0 +1,18 @@
+.books-root { max-width:1100px; margin:20px auto; padding:0 16px; font-family: 'Montserrat', Arial, sans-serif }
+.books-header h2 { margin:0 }
+.muted { color:#6b7280 }
+.books-controls { margin-top:12px; display:flex; justify-content:space-between; align-items:center }
+.categories { display:flex; gap:8px; }
+.chip { border:1px solid #dbeafe; background:#fff; padding:8px 12px; border-radius:999px; cursor:pointer; color:#0b3d91 }
+.chip.active { background:#0b3d91; color:#fff; }
+
+.books-list { margin-top:18px; display:grid; grid-template-columns: repeat(auto-fill, minmax(360px,1fr)); gap:20px }
+.book-card { background:#fff; padding:12px; border-radius:8px; box-shadow: 0 6px 14px rgba(11,61,145,0.04); display:flex; justify-content:space-between; align-items:center }
+.book-title { font-weight:700 }
+.book-cat { font-size:0.9rem }
+.book-actions .btn { padding:6px 10px; background:#0b3d91; color:#fff; border-radius:6px; text-decoration:none }
+.btn-ghost { background:transparent; color:#0b3d91; border:1px solid rgba(11,61,145,0.08); margin-left:8px; padding:6px 8px }
+
+@media (max-width:640px){
+  .books-list { grid-template-columns: 1fr }
+}

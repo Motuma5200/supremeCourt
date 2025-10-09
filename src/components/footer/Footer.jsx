@@ -19,7 +19,7 @@ export default function Footer() {
 
         <div className="footer-links">
           <a href="https://sco.gov.et/" target="_blank" rel="noreferrer">Home</a>
-          <a href="https://sco.gov.et/about/" target="_blank" rel="noreferrer">About</a>
+          <a href="https://sco.gov.et/index.php/vision-and-mission/" target="_blank" rel="noreferrer">About</a>
           <a href="https://sco.gov.et/contact/" target="_blank" rel="noreferrer">Contact</a>
           <a href="/privacy">Privacy</a>
         </div>

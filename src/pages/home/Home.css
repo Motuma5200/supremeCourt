@@ -59,8 +59,10 @@
     background: rgba(255,255,255,0.08); }
 .btn-outlined { 
     border: 1px solid rgba(255,255,255,0.16); }
-.btn-ghost { background: transparent; 
-    border: 1px solid rgba(255,255,255,0.06); }
+.btn-ghost { 
+    background: transparent; 
+    border: 1px solid rgba(255,255,255,0.06);
+     }
 .btn-sm { padding: 6px 10px; font-size: 0.95rem; }
 
 .features { 
@@ -83,8 +85,7 @@
     padding: 0 16px; }
 .recent-item { 
     display: flex; 
-    justify-content: 
-    space-between; 
+    justify-content: space-between; 
     align-items: center; 
     padding: 12px 14px; 
     border-bottom: 1px solid #eef2f7; }
@@ -96,13 +97,7 @@
      color: #6b7280; 
      font-size: 0.9rem; }
 
-.home-footer { 
-    max-width: 1100px; 
-    margin: 40px auto; 
-    padding: 18px; 
-    display: flex; 
-    justify-content: space-between; 
-    color: #6b7280; }
+
 
 @media (max-width: 880px) {
   .features { grid-template-columns: 1fr; }

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import './Home.css';
-import logo from '../assets/logo.png';
+import logo from '../../assets/logo.png';
 
 export default function Home() {
   const [query, setQuery] = useState('');
@@ -85,14 +85,7 @@ export default function Home() {
         </ul>
       </section>
 
-      <footer className="home-footer">
-        <div>© {new Date().getFullYear()} Supreme Court Digital Library</div>
-        <div>
-          <Link to="/about">About</Link>
-          <span> • </span>
-          <Link to="/privacy">Privacy</Link>
-        </div>
-      </footer>
+
     </main>
   );
 }

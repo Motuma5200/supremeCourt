@@ -27,7 +27,6 @@ body {
 
 /* Headings */
 h1, h2, h3, h4, h5, h6 {
-    color: #1a237e;
     margin-bottom: 16px;
     font-weight: 600;
 }
@@ -39,7 +38,7 @@ a {
     transition: color 0.2s;
 }
 a:hover {
-    color: #0d47a1;
+    color: #d8dce3;
     text-decoration: underline;
 }
 
