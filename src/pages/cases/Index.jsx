@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './Cases.css';
+// Using Bootstrap utilities; Cases.css removed
 import { Link } from 'react-router-dom';
 
 const MOCK = [
@@ -30,37 +30,49 @@ export default function Cases() {
   }
 
   return (
-    <div className="cases-root">
+    <div className="container py-4">
       <h2>Case Search</h2>
-      <form className="cases-form" onSubmit={search}>
-        <input placeholder="Case number" value={filters.number} onChange={e => setFilters({...filters, number: e.target.value})} />
-        <input placeholder="Title or keyword" value={filters.q} onChange={e => setFilters({...filters, q: e.target.value})} />
-        <input placeholder="Judge" value={filters.judge} onChange={e => setFilters({...filters, judge: e.target.value})} />
-        <input placeholder="Year" value={filters.year} onChange={e => setFilters({...filters, year: e.target.value})} />
-        <select value={filters.type} onChange={e => setFilters({...filters, type: e.target.value})}>
-          <option value="">All Types</option>
-          <option>Criminal</option>
-          <option>Civil</option>
-          <option>Administrative</option>
-          <option>Constitutional</option>
-        </select>
-        <button className="btn">Search</button>
+      <form className="row g-2 mb-3" onSubmit={search}>
+        <div className="col-md-2">
+          <input className="form-control" placeholder="Case number" value={filters.number} onChange={e => setFilters({...filters, number: e.target.value})} />
+        </div>
+        <div className="col-md-3">
+          <input className="form-control" placeholder="Title or keyword" value={filters.q} onChange={e => setFilters({...filters, q: e.target.value})} />
+        </div>
+        <div className="col-md-2">
+          <input className="form-control" placeholder="Judge" value={filters.judge} onChange={e => setFilters({...filters, judge: e.target.value})} />
+        </div>
+        <div className="col-md-1">
+          <input className="form-control" placeholder="Year" value={filters.year} onChange={e => setFilters({...filters, year: e.target.value})} />
+        </div>
+        <div className="col-md-2">
+          <select className="form-select" value={filters.type} onChange={e => setFilters({...filters, type: e.target.value})}>
+            <option value="">All Types</option>
+            <option>Criminal</option>
+            <option>Civil</option>
+            <option>Administrative</option>
+            <option>Constitutional</option>
+          </select>
+        </div>
+        <div className="col-md-2">
+          <button className="btn btn-primary w-100">Search</button>
+        </div>
       </form>
 
-      <div className="cases-results">
+      <div>
         {results.length === 0 ? (
           <div>No results</div>
         ) : (
           results.map(r => (
-            <div className="case-row" key={r.id}>
+            <div className="d-flex justify-content-between align-items-center border rounded p-3 mb-2" key={r.id}>
               <div>
-                <div className="case-number">{r.number}</div>
-                <div className="case-title">{r.title}</div>
-                <div className="muted">{r.judge} • {r.year} • {r.type}</div>
+                <div className="fw-semibold">{r.number}</div>
+                <div className="h6 mb-1">{r.title}</div>
+                <div className="text-muted">{r.judge} • {r.year} • {r.type}</div>
               </div>
-              <div className="case-actions">
-                <Link to={`/doc/${r.id}`} className="btn btn-ghost">View</Link>
-                <a href={`/api/cases/${r.id}/download`} className="btn">Download</a>
+              <div className="d-flex gap-2">
+                <Link to={`/doc/${r.id}`} className="btn btn-outline-primary">View</Link>
+                <a href={`/api/cases/${r.id}/download`} className="btn btn-secondary">Download</a>
               </div>
             </div>
           ))

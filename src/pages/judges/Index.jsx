@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './Judges.css';
+// Using Bootstrap utilities; Judges.css removed
 import { Link } from 'react-router-dom';
 
 const MOCK = [
@@ -13,23 +13,27 @@ export default function Judges(){
   const results = MOCK.filter(j => j.name.toLowerCase().includes(q.toLowerCase()) || j.chamber.toLowerCase().includes(q.toLowerCase()));
 
   return (
-    <div className="judges-root">
+    <div className="container py-4">
       <h2>Judges</h2>
-      <p className="muted">Search judges by name or chamber</p>
-      <div className="judges-controls">
-        <input placeholder="Search judges" value={q} onChange={e=>setQ(e.target.value)} />
+      <p className="text-muted">Search judges by name or chamber</p>
+      <div className="mb-3">
+        <input className="form-control" placeholder="Search judges" value={q} onChange={e=>setQ(e.target.value)} />
       </div>
 
-      <div className="judges-list">
+      <div className="row g-3">
         {results.map(j=> (
-          <div className="judge-card" key={j.id}>
-            <div>
-              <div className="judge-name">{j.name}</div>
-              <div className="muted">{j.chamber}</div>
-              <div className="judge-bio">{j.bio}</div>
-            </div>
-            <div>
-              <Link to={`/doc/${j.id}`} className="btn btn-ghost">Profile</Link>
+          <div className="col-12" key={j.id}>
+            <div className="card">
+              <div className="card-body d-flex justify-content-between align-items-start">
+                <div>
+                  <div className="fw-semibold">{j.name}</div>
+                  <div className="text-muted">{j.chamber}</div>
+                  <div className="mt-2">{j.bio}</div>
+                </div>
+                <div>
+                  <Link to={`/doc/${j.id}`} className="btn btn-outline-primary">Profile</Link>
+                </div>
+              </div>
             </div>
           </div>
         ))}

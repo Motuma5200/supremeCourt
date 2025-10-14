@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import './Upload.css';
+// Using Bootstrap utilities; Upload.css removed
 
 // NOTE: This component assumes a PHP backend endpoint exists at /api/upload.php
 // that accepts multipart/form-data POST requests and returns JSON:
@@ -152,110 +152,109 @@ export default function Upload() {
   }
 
   return (
-    <main className="upload-root">
+    <main className="container py-4">
       <h2>Upload Document</h2>
 
-      <form className="upload-form" onSubmit={handleSubmit}>
-        <label className="field">
-          <span>Document Type</span>
-          <select value={type} onChange={(e) => setType(e.target.value)}>
+      <form onSubmit={handleSubmit}>
+        <div className="mb-3">
+          <label className="form-label">Document Type</label>
+          <select className="form-select" value={type} onChange={(e) => setType(e.target.value)}>
             <option value="book">Book</option>
             <option value="case">Case</option>
             <option value="judge">Judge</option>
           </select>
-        </label>
+        </div>
 
-        <label className="field">
-          <span>Title</span>
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Document title" />
-        </label>
+        <div className="mb-3">
+          <label className="form-label">Title</label>
+          <input className="form-control" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Document title" />
+        </div>
 
-        <label className="field">
-          <span>Year</span>
-          <input value={year} onChange={(e) => setYear(e.target.value)} placeholder="e.g. 2025" />
-        </label>
+        <div className="mb-3">
+          <label className="form-label">Year</label>
+          <input className="form-control" value={year} onChange={(e) => setYear(e.target.value)} placeholder="e.g. 2025" />
+        </div>
 
         {type === 'book' && (
           <>
-            <label className="field">
-              <span>Authors</span>
-              <input value={authors} onChange={(e) => setAuthors(e.target.value)} placeholder="Author names (comma separated)" />
-            </label>
-            <label className="field">
-              <span>Category</span>
-              <input value={category} onChange={(e) => setCategory(e.target.value)} placeholder="e.g. Management" />
-            </label>
-            <label className="field">
-              <span>Publisher</span>
-              <input value={publisher} onChange={(e) => setPublisher(e.target.value)} placeholder="Publisher" />
-            </label>
+            <div className="mb-3">
+              <label className="form-label">Authors</label>
+              <input className="form-control" value={authors} onChange={(e) => setAuthors(e.target.value)} placeholder="Author names (comma separated)" />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Category</label>
+              <input className="form-control" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="e.g. Management" />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Publisher</label>
+              <input className="form-control" value={publisher} onChange={(e) => setPublisher(e.target.value)} placeholder="Publisher" />
+            </div>
           </>
         )}
 
         {type === 'case' && (
           <>
-            <label className="field">
-              <span>Case Number</span>
-              <input value={caseNumber} onChange={(e) => setCaseNumber(e.target.value)} placeholder="Case number" />
-            </label>
-            <label className="field">
-              <span>Parties</span>
-              <input value={parties} onChange={(e) => setParties(e.target.value)} placeholder="Parties involved" />
-            </label>
-            <label className="field">
-              <span>Judges</span>
-              <input value={judges} onChange={(e) => setJudges(e.target.value)} placeholder="Judge names" />
-            </label>
-            <label className="field">
-              <span>Date</span>
-              <input type="date" value={caseDate} onChange={(e) => setCaseDate(e.target.value)} />
-            </label>
+            <div className="mb-3">
+              <label className="form-label">Case Number</label>
+              <input className="form-control" value={caseNumber} onChange={(e) => setCaseNumber(e.target.value)} placeholder="Case number" />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Parties</label>
+              <input className="form-control" value={parties} onChange={(e) => setParties(e.target.value)} placeholder="Parties involved" />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Judges</label>
+              <input className="form-control" value={judges} onChange={(e) => setJudges(e.target.value)} placeholder="Judge names" />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Date</label>
+              <input className="form-control" type="date" value={caseDate} onChange={(e) => setCaseDate(e.target.value)} />
+            </div>
           </>
         )}
 
         {type === 'judge' && (
           <>
-            <label className="field">
-              <span>Name</span>
-              <input value={judgeName} onChange={(e) => setJudgeName(e.target.value)} placeholder="Judge full name" />
-            </label>
-            <label className="field">
-              <span>Court</span>
-              <input value={court} onChange={(e) => setCourt(e.target.value)} placeholder="Court name" />
-            </label>
+            <div className="mb-3">
+              <label className="form-label">Name</label>
+              <input className="form-control" value={judgeName} onChange={(e) => setJudgeName(e.target.value)} placeholder="Judge full name" />
+            </div>
+            <div className="mb-3">
+              <label className="form-label">Court</label>
+              <input className="form-control" value={court} onChange={(e) => setCourt(e.target.value)} placeholder="Court name" />
+            </div>
           </>
         )}
 
-        <label className="field">
-          <span>Description</span>
-          <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={4} placeholder="Short description or abstract" />
-        </label>
+        <div className="mb-3">
+          <label className="form-label">Description</label>
+          <textarea className="form-control" value={description} onChange={(e) => setDescription(e.target.value)} rows={4} placeholder="Short description or abstract" />
+        </div>
 
-        <label className="field">
-          <span>Tags</span>
-          <input value={tags} onChange={(e) => setTags(e.target.value)} placeholder="comma,separated,tags" />
-        </label>
+        <div className="mb-3">
+          <label className="form-label">Tags</label>
+          <input className="form-control" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="comma,separated,tags" />
+        </div>
 
-        <label className="field">
-          <span>File</span>
-          <input type="file" onChange={handleFileChange} accept={type === 'judge' ? '.pdf,image/*' : '.pdf'} />
-          {file && <div className="file-meta">Selected: {file.name} ({Math.round(file.size / 1024)} KB)</div>}
-        </label>
+        <div className="mb-3">
+          <label className="form-label">File</label>
+          <input className="form-control" type="file" onChange={handleFileChange} accept={type === 'judge' ? '.pdf,image/*' : '.pdf'} />
+          {file && <div className="small mt-2">Selected: {file.name} ({Math.round(file.size / 1024)} KB)</div>}
+        </div>
 
-        <div className="actions">
-          <button type="submit" className="btn" disabled={loading}>{loading ? 'Uploading...' : 'Upload'}</button>
-          <button type="button" className="btn btn-ghost" onClick={() => navigate(-1)} disabled={loading}>Cancel</button>
+        <div className="d-flex gap-2 mb-3">
+          <button type="submit" className="btn btn-primary" disabled={loading}>{loading ? 'Uploading...' : 'Upload'}</button>
+          <button type="button" className="btn btn-outline-secondary" onClick={() => navigate(-1)} disabled={loading}>Cancel</button>
         </div>
 
         {loading && (
-          <div className="progress">
+          <div className="progress mb-2">
             <div className="progress-bar" style={{ width: `${progress}%` }} />
-            <div className="progress-label">{progress}%</div>
           </div>
         )}
 
-        {error && <div className="msg msg-error">{error}</div>}
-        {success && <div className="msg msg-success">{success}</div>}
+        {error && <div className="alert alert-danger">{error}</div>}
+        {success && <div className="alert alert-success">{success}</div>}
       </form>
     </main>
   );

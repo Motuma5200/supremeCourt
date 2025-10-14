@@ -1,4 +1,4 @@
-import './App.css';
+// Using Bootstrap for styling; App.css removed
 import React, { Suspense } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import NavBar from './components/navBar/NavBar.jsx';

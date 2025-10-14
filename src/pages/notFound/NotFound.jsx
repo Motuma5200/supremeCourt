@@ -1,5 +1,5 @@
 import React from 'react';
-import './NotFound.css';
+// Using Bootstrap utilities; NotFound.css removed
 
 export default function NotFound() {
   const goHome = () => {
@@ -8,12 +8,12 @@ export default function NotFound() {
   };
 
   return (
-    <div className="notfound-container">
-      <div className="notfound-card" role="main" aria-labelledby="notfound-title">
-        <h1 className="notfound-code">404</h1>
-        <h2 id="notfound-title" className="notfound-title">Page Not Found</h2>
-        <p className="notfound-message">We can't find the page you're looking for. It may have been moved or deleted.</p>
-        <button className="notfound-button" onClick={goHome}>Go to Home</button>
+    <div className="d-flex align-items-center justify-content-center" style={{ minHeight: '50vh' }}>
+      <div className="text-center p-4">
+        <h1 className="display-1">404</h1>
+        <h2 className="h4">Page Not Found</h2>
+        <p className="text-muted">We can't find the page you're looking for. It may have been moved or deleted.</p>
+        <button className="btn btn-primary" onClick={goHome}>Go to Home</button>
       </div>
     </div>
   );
