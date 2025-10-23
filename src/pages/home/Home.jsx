@@ -1,9 +1,9 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 // Using Bootstrap classes; Home.css removed
 import { FaThumbsUp, FaThumbsDown } from 'react-icons/fa';
 import { BiLike } from 'react-icons/bi';
-import { BiDislike } from 'react-icons/bi';
+//{import { BiDislike } from 'react-icons/bi';}
 import { FaSearch , FaLock, FaFilePdf, FaUserCircle} from 'react-icons/fa'
 
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -16,6 +16,7 @@ import 'swiper/css/pagination';
 import { Pagination, Autoplay } from 'swiper/modules';
 
 import logo from '../../assets/logo.png';
+import useAuth from '../../hooks/useAuth.jsx';
 import thumbnail1 from '../../assets/thumbnail1.jpg'
 import thumbnail2 from '../../assets/thumbnail2.jpg'
 import thumbnail3 from '../../assets/thumbnail3.jpg'
@@ -29,8 +30,119 @@ const BACKEND_ASSETS_BOOKS = 'http://localhost/courtLibrary/assets/books/';
 export default function Home() {
   const [query, setQuery] = useState('');
   const navigate = useNavigate();
-
+  const { user } = useAuth();
+  const [authError, setAuthError] = useState('');
+  const [showAuthModal, setShowAuthModal] = useState(false);
   const location = useLocation();
+  const [flashMessage, setFlashMessage] = useState('');
+
+  // live search suggestions
+  const [suggestions, setSuggestions] = useState([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState(-1);
+  const suggTimer = useRef(null);
+  const inputRef = useRef(null);
+
+  const resolveUrl = (raw) => {
+    if (!raw) return '';
+    if (/^https?:\/\//i.test(raw)) return raw;
+    if (raw.startsWith('/')) return `http://localhost/courtLibrary${raw}`;
+    return `${BACKEND_ASSETS_BOOKS}${raw}`;
+  };
+
+  async function fetchSuggestions(q) {
+    if (!q || q.trim().length < 2) {
+      setSuggestions([]);
+      return;
+    }
+    const url = `http://localhost/courtLibrary/booksRetrieve.php?q=${encodeURIComponent(q)}`;
+    try {
+      const res = await fetch(url, { method: 'GET' });
+      if (!res.ok) throw new Error('Network');
+      const data = await res.json();
+      let items = [];
+      if (Array.isArray(data)) items = data;
+      else if (data && Array.isArray(data.data)) items = data.data;
+      else if (data && Array.isArray(data.books)) items = data.books;
+
+      const normalized = items.map((b, idx) => {
+        const rawFile = b.file_path || b.file || b.url || b.path || '';
+        const rawThumb = b.thumbnail || b.thumbnail_path || b.image || '';
+        return {
+          id: b.id || b.book_id || b._id || `bk-${idx}`,
+          title: b.title || b.name || 'Untitled',
+          authors: Array.isArray(b.author) ? b.author.join(', ') : (b.author || b.authors || ''),
+          fileUrl: resolveUrl(rawFile),
+          thumbnailUrl: resolveUrl(rawThumb)
+        };
+      });
+      // filter results by query (title or authors) to show only matches
+      const qlc = q.trim().toLowerCase();
+      const matched = normalized.filter(it => {
+        if (!qlc) return true;
+        const t = (it.title || '').toLowerCase();
+        const a = (it.authors || '').toLowerCase();
+        return t.includes(qlc) || a.includes(qlc);
+      });
+      setSuggestions(matched.slice(0, 8));
+      setShowSuggestions(true);
+      setSelectedIndex(-1);
+    } catch (e) {
+      // ignore errors, clear suggestions
+      setSuggestions([]);
+      setShowSuggestions(false);
+    }
+  }
+
+  function onInputChange(e) {
+    const v = e.target.value;
+    setQuery(v);
+    if (suggTimer.current) clearTimeout(suggTimer.current);
+    suggTimer.current = setTimeout(() => fetchSuggestions(v), 250);
+  }
+
+  function openDocument(item) {
+    const file = item.fileUrl || '';
+    const link = file ? `/doc/${item.id}?file=${encodeURIComponent(file)}` : `/doc/${item.id}`;
+    setShowSuggestions(false);
+    navigate(link);
+  }
+
+  function onInputKeyDown(e) {
+    if (!showSuggestions) return;
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedIndex(i => Math.min(i + 1, suggestions.length - 1));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedIndex(i => Math.max(i - 1, 0));
+    } else if (e.key === 'Enter') {
+      if (selectedIndex >= 0 && suggestions[selectedIndex]) {
+        e.preventDefault();
+        openDocument(suggestions[selectedIndex]);
+      } else {
+        // submit full search
+        onSearch(e);
+      }
+    } else if (e.key === 'Escape') {
+      setShowSuggestions(false);
+    }
+  }
+
+  useEffect(() => {
+    if (location && location.state && location.state.authMessage) {
+      setFlashMessage(location.state.authMessage);
+      // clear navigation state if needed (can't mutate location.state here), clear after 3s
+      setTimeout(() => setFlashMessage(''), 3500);
+    }
+    function onClickAway(ev) {
+      if (inputRef.current && !inputRef.current.contains(ev.target)) {
+        setShowSuggestions(false);
+      }
+    }
+    window.addEventListener('click', onClickAway);
+    return () => window.removeEventListener('click', onClickAway);
+  }, []);
 
     const [books, setBooks] = useState([]);
     const [likes, setLikes] = useState({});
@@ -44,12 +156,7 @@ export default function Home() {
       {id: 5, icon: <BiLike/>, title: 'User Feedback', description: 'Like and dislke help improve content relevancy'}
     ]
 
-    const resolveUrl = (raw) => {
-      if (!raw) return '';
-      if (/^https?:\/\//i.test(raw)) return raw;
-      if (raw.startsWith('/')) return `http://localhost/courtLibrary${raw}`;
-      return `${BACKEND_ASSETS_BOOKS}${raw}`;
-    };
+    
 
     useEffect(() => {
       let cancelled = false;
@@ -150,38 +257,101 @@ export default function Home() {
   ];
 
   return (
-    <main className="app-container home-root mb-3 mt-3">
+    <main className="app-container home-root m-1 m-md-3">
      <header className="hero mb-4 rounded-2">
         <div className="hero-inner d-md-flex align-items-center justify-content-between">
           <div className="hero-brand d-flex align-items-center mb-3 mb-md-0">
             <img src={logo} alt="Supreme Court logo" className="hero-logo me-3" style={{ width: 72, height: 72 }} />
             <div>
-              <h1 className="h2 mb-1">Supreme Court Of Oromia Digital Library</h1>
-              <p className="mb-0" style={{color: 'white', opacity: 0.85}}>Search judgements, cases, books and court resources.</p>
+              <h1 className="h2 mb-1 fs-4 fs-md-2">Supreme Court Of Oromia Digital Library</h1>
+              <p className="mb-0 d-none d-md-block" style={{color: 'white', opacity: 0.85}}>Search judgements, cases, books and court resources.</p>
             </div>
           </div>
 
-          <div className="ms-md-4 flex-grow-1 w-50">
-            <form onSubmit={onSearch} role="search">
-              <div className="input-group input-group-lg search-form dis-flex">
-                <input
-                  aria-label="Search documents"
-                  className="form-control search-input text-dark light-bg rounded-3 fs-6 fw-lighter w-75"
-                  placeholder="Search by title,authors, case number, judge or keyword..."
-                  value={query}
-                  onChange={(e) => setQuery(e.target.value)}
-                />
-                <button className="btn btn-primary search-button rounded-3" type="submit">Search</button>
+          <div className="ms-md-3 flex-grow-1" ref={inputRef}>
+            <form onSubmit={onSearch} role="search" autoComplete="off">
+              <div className="input-group input-group-lg search-form d-flex position-relative">
+               <div className="row g-2 align-items-stretch w-100">
+                 <div className="col-9 ">
+                    <input
+                      aria-label="Search documents"
+                      className="form-control search-input text-dark light-bg rounded-3 fw-lighter h-100"
+                      placeholder="Search by title, authors, case number, judge or keyword..."
+                      value={query}
+                      onChange={onInputChange}
+                      onKeyDown={onInputKeyDown}
+                    />
+                </div>
+                <div className="col-3 ">
+                  <button className="btn btn-primary search-button rounded-3 " type="submit">
+                    Search
+                  </button>
+                </div>
+              </div>
+                {showSuggestions && (
+                  <div className="list-group position-absolute" style={{ zIndex: 1050, top: '100%', left: 0, right: 0 }}>
+                    {suggestions.length > 0 ? (
+                      suggestions.map((s, idx) => (
+                        <button type="button" key={s.id} className={`list-group-item list-group-item-action text-start ${idx === selectedIndex ? 'active' : ''}`} onClick={() => openDocument(s)}>
+                          <div className="fw-semibold">{s.title}</div>
+                          <div className="small text-muted">{s.authors}</div>
+                        </button>
+                      ))
+                    ) : (
+                      // show 'no documents' when query has at least 2 chars
+                      <div className="list-group-item text-muted">{query && query.trim().length >= 2 ? 'No documents found' : 'Start typing to search'}</div>
+                    )}
+                  </div>
+                )}
               </div>
             </form>
           </div>
 
           <div className="hero-actions ms-md-3 mt-3 mt-md-0">
             <Link to="/books" className="btn btn-outline-primary me-2">Read Books</Link>
-            <Link to="/upload" className="btn btn-outline-secondary">Upload Documents</Link>
+            <button className="btn btn-outline-secondary" onClick={() => {
+              setAuthError('');
+              if (!user) {
+                navigate('/Login', { state: { redirectTo: '/upload' } });
+                return;
+              }
+              if (user.role === 'admin' || user.role === 'librarian') {
+                navigate('/upload');
+              } else {
+                setShowAuthModal(true);
+              }
+            }}>Upload Documents</button>
           </div>
+          {flashMessage && <div className="mt-2"><div className="alert alert-warning">{flashMessage}</div></div>}
         </div>
       </header>
+
+      {/* Authorization modal shown to logged-in users without upload permission */}
+      {showAuthModal && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          className="position-fixed top-0 start-0 w-100 h-100 d-flex align-items-start justify-content-center"
+          style={{ background: 'rgba(91, 88, 88, 0.45)', zIndex: 2100, paddingTop: '6vh' }}
+          onClick={() => setShowAuthModal(false)}
+        >
+          <div className="modal-dialog" style={{ maxWidth: 520 }} onClick={(e) => e.stopPropagation()}>
+            <div className="modal-content bg-light text-dark">
+              <div className="modal-header">
+                <h5 className="modal-title">Not authorized</h5>
+                <button type="button" className="btn-close" aria-label="Close" onClick={() => setShowAuthModal(false)} />
+              </div>
+              <div className="modal-body">
+                <p className="mb-0">You are not authorized to upload documents. If you believe you should have upload access, please contact the system administrator or request librarian privileges.</p>
+              </div>
+              <div className="modal-footer">
+                <button className="btn btn-outline-secondary" onClick={() => setShowAuthModal(false)}>Close</button>
+                <button className="btn btn-primary mx-3" onClick={() => { setShowAuthModal(false); navigate('/contact'); }}>Request Access</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       <section className="row g-0 m-4">
         

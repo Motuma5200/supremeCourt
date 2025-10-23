@@ -19,10 +19,32 @@ export function AuthProvider({ children }) {
     setLoading(false);
   }, []);
 
-  const login = (username) => {
-    const u = { name: username || 'User' };
-    localStorage.setItem('sc_user', JSON.stringify(u));
+  // login can accept either a username string (legacy/demo) or a user object returned from backend
+  const login = (userOrName) => {
+    let u;
+    if (!userOrName) {
+      u = { name: 'User' };
+    } else if (typeof userOrName === 'string') {
+      u = { name: userOrName };
+    } else if (typeof userOrName === 'object') {
+      // normalize: prefer userOrName.user if present
+      const raw = userOrName.user || userOrName;
+      u = {
+        id: raw.id || raw.user_id || raw.uid || null,
+        name: raw.name || raw.username || raw.email || 'User',
+        role: raw.role || raw.user_role || raw.type || 'user',
+        raw: raw
+      };
+    } else {
+      u = { name: 'User' };
+    }
+    try {
+      localStorage.setItem('sc_user', JSON.stringify(u));
+    } catch (e) {
+      // ignore storage errors
+    }
     setUser(u);
+    return u;
   };
 
   const logout = () => {

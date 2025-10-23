@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 // Using Bootstrap utilities; Upload.css removed
 
@@ -37,20 +37,47 @@ export default function Upload() {
   const [court, setCourt] = useState('');
 
   const [file, setFile] = useState(null);
+  const [thumbnailFile, setThumbnailFile] = useState(null);
+  const [thumbnailPreview, setThumbnailPreview] = useState('');
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState('');
+  const [showModal, setShowModal] = useState(true);
 
   function resetMessages() {
     setError('');
     setSuccess('');
   }
 
+   const handleDateChange = (e) => {
+    const selectedDate = new Date(e.target.value);
+    const selectedYear = selectedDate.getFullYear();
+    setYear(selectedYear);
+  };
+  
   function handleFileChange(e) {
     resetMessages();
     const f = e.target.files && e.target.files[0];
     setFile(f || null);
+  }
+
+  function handleThumbnailChange(e) {
+    resetMessages();
+    const f = e.target.files && e.target.files[0];
+    if (f) {
+      // accept images only
+      if (!/image/i.test(f.type)) {
+        setError('Thumbnail must be an image file.');
+        return setThumbnailFile(null);
+      }
+      setThumbnailFile(f);
+      const url = URL.createObjectURL(f);
+      setThumbnailPreview(url);
+    } else {
+      setThumbnailFile(null);
+      setThumbnailPreview('');
+    }
   }
 
   function validate() {
@@ -61,7 +88,7 @@ export default function Upload() {
       // judge can upload image or pdf
       if (!/pdf|image/i.test(file.type)) return 'Judge profile must be an image or PDF.';
     } else {
-      if (!/pdf/i.test(file.type)) return 'Only PDF files are accepted for books and cases.';
+      if (!/pdf|video/i.test(file.type)) return 'Only PDF or video files are accepted for books and cases.';
     }
     // optional size limit (20MB)
     if (file && file.size > 20 * 1024 * 1024) return 'File too large. Maximum size is 20MB.';
@@ -96,6 +123,9 @@ export default function Upload() {
       if (parties) fd.append('parties', parties);
       if (judges) fd.append('judges', judges);
       if (caseDate) fd.append('date', caseDate);
+      if (category) fd.append('category', category);
+      // instruct backend to place case files and thumbnails under assets/cases/
+      try { fd.append('target_dir', 'assets/cases/'); fd.append('thumbnail_dir', 'assets/cases/'); } catch (e) { /* ignore */ }
     }
 
     if (type === 'judge') {
@@ -104,18 +134,49 @@ export default function Upload() {
     }
 
     fd.append('file', file);
+  if (thumbnailFile) fd.append('thumbnail', thumbnailFile);
 
     // Use XMLHttpRequest to track upload progress
     setLoading(true);
     setProgress(0);
 
-    const xhr = new XMLHttpRequest();
-    xhr.open('POST', '/api/upload.php', true);
+  const xhr = new XMLHttpRequest();
+  // choose backend endpoint based on document type
+  let endpoint = '/api/upload.php';
+  if (type === 'book') endpoint = 'http://localhost/courtLibrary/bookStore.php';
+  else if (type === 'case') endpoint = 'http://localhost/courtLibrary/casesStore.php';
+  else if (type === 'judge') endpoint = 'http://localhost/courtLibrary/judgesStore.php';
+  xhr.open('POST', endpoint, true);
 
     xhr.upload.onprogress = function (ev) {
       if (ev.lengthComputable) {
         const p = Math.round((ev.loaded / ev.total) * 100);
         setProgress(p);
+      }
+    };
+
+    // diagnostics: timeout and error handlers
+    xhr.timeout = 120000; // 2 minutes
+    xhr.onerror = function (err) {
+      setLoading(false);
+      console.error('XHR error event', err, { status: xhr.status, readyState: xhr.readyState });
+      setError('Network error during upload. Check server availability, CORS, or inspect the console for details.');
+    };
+    xhr.onabort = function () {
+      setLoading(false);
+      console.warn('Upload aborted by user or code');
+      setError('Upload was aborted.');
+    };
+    xhr.ontimeout = function () {
+      setLoading(false);
+      console.warn('Upload timed out');
+      setError('Upload timed out. Try smaller file or increase server timeout.');
+    };
+
+    xhr.onreadystatechange = function () {
+      // readyState 4 means done - still handle in onload, but log for debugging
+      if (xhr.readyState === 4) {
+        console.log('XHR readyState=4 status=', xhr.status);
       }
     };
 
@@ -135,27 +196,61 @@ export default function Upload() {
           }
           setError(json && json.message ? json.message : 'Upload failed');
         } catch (err) {
-          setError('Unexpected server response.');
-          console.error(err);
+          console.error('Failed to parse JSON response:', err);
+          console.error('Raw responseText:', xhr.responseText);
+          setError('Unexpected server response. See console for details.');
         }
       } else {
         setError(`Upload failed (${xhr.status})`);
       }
     };
 
-    xhr.onerror = function () {
+    // log diagnostic info before sending
+    try {
+      console.log('Uploading to', endpoint, { fileName: file && file.name, fileSize: file && file.size, thumbnail: thumbnailFile && thumbnailFile.name });
+      xhr.send(fd);
+    } catch (sendErr) {
       setLoading(false);
-      setError('Network error during upload.');
-    };
-
-    xhr.send(fd);
+      console.error('Exception when sending XHR', sendErr);
+      setError('Failed to start upload. See console for details.');
+    }
   }
 
-  return (
-    <main className="container py-4">
-      <h2>Upload Document</h2>
+  function closeModal() {
+    setShowModal(false);
+    // navigate back if used as a page
+    try { navigate(-1); } catch (e) { /* ignore */ }
+  }
 
-      <form onSubmit={handleSubmit}>
+  // disable body scroll while modal open
+  useEffect(() => {
+    if (showModal) {
+      const prev = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      const onKey = (ev) => { if (ev.key === 'Escape') closeModal(); };
+      window.addEventListener('keydown', onKey);
+      return () => {
+        document.body.style.overflow = prev;
+        window.removeEventListener('keydown', onKey);
+      };
+    }
+    return undefined;
+  }, [showModal]);
+
+  // Render the upload form inside a modal
+  if (!showModal) return null;
+
+  return (
+    <>
+      <div className="modal d-block" tabIndex={-1} role="dialog" style={{ background: 'transparent' }}>
+        <div className="modal-dialog modal-lg modal-dialog-centered" role="document">
+          <div className="modal-content">
+            <div className="modal-header">
+              <h5 className="modal-title">Upload Document</h5>
+              <button type="button" className="btn-close" aria-label="Close" onClick={closeModal}></button>
+            </div>
+            <div className="modal-body">
+              <form onSubmit={handleSubmit}>
         <div className="mb-3">
           <label className="form-label">Document Type</label>
           <select className="form-select" value={type} onChange={(e) => setType(e.target.value)}>
@@ -170,20 +265,38 @@ export default function Upload() {
           <input className="form-control" value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Document title" />
         </div>
 
-        <div className="mb-3">
-          <label className="form-label">Year</label>
-          <input className="form-control" value={year} onChange={(e) => setYear(e.target.value)} placeholder="e.g. 2025" />
-        </div>
 
         {type === 'book' && (
           <>
+            
+              <div className="mb-3">
+                <label className="form-label">Year Published</label>
+                <input
+                  className="form-control"
+                  type="date"
+                  onChange={handleDateChange}
+                />
+                {year && (
+                  <div className="mt-2">
+                    <strong>Selected Year:</strong> {year}
+                  </div>
+                )}
+              </div>
+
             <div className="mb-3">
               <label className="form-label">Authors</label>
               <input className="form-control" value={authors} onChange={(e) => setAuthors(e.target.value)} placeholder="Author names (comma separated)" />
             </div>
             <div className="mb-3">
               <label className="form-label">Category</label>
-              <input className="form-control" value={category} onChange={(e) => setCategory(e.target.value)} placeholder="e.g. Management" />
+                <select className="form-select" value={category} onChange={(e) => setCategory(e.target.value)}>
+                      <option value="Management">Management</option>
+                     <option value="caAccountingse">Accounting</option>
+                     <option value="Law">Law</option>
+                     <option value="Research">Research</option>
+                     <option value="Judiciary">Judiciary</option>
+                     <option value="Video">Video</option>
+               </select>
             </div>
             <div className="mb-3">
               <label className="form-label">Publisher</label>
@@ -210,6 +323,17 @@ export default function Upload() {
               <label className="form-label">Date</label>
               <input className="form-control" type="date" value={caseDate} onChange={(e) => setCaseDate(e.target.value)} />
             </div>
+
+            <div className="mb-3">
+              <label className="form-label">Type</label>
+                <select className="form-select" value={category} onChange={(e) => setCategory(e.target.value)}>
+                     <option value="criminal">Criminal</option>
+                     <option value="civil">Civil</option>
+                     <option value="administrative">Administrative</option>
+                     <option value="constitutional">Constitutional</option>
+               </select>
+            </div>
+
           </>
         )}
 
@@ -231,21 +355,29 @@ export default function Upload() {
           <textarea className="form-control" value={description} onChange={(e) => setDescription(e.target.value)} rows={4} placeholder="Short description or abstract" />
         </div>
 
-        <div className="mb-3">
-          <label className="form-label">Tags</label>
-          <input className="form-control" value={tags} onChange={(e) => setTags(e.target.value)} placeholder="comma,separated,tags" />
-        </div>
+                <div className="mb-3">
+                  <label className="form-label">File</label>
+                  <input className="form-control" type="file" onChange={handleFileChange}
+                                                  accept={   type === 'judge' ? '.pdf,image/*,video/*'  : type === 'book' && category === 'Video' ? 'video/*': '.pdf'
+                    }/>
 
-        <div className="mb-3">
-          <label className="form-label">File</label>
-          <input className="form-control" type="file" onChange={handleFileChange} accept={type === 'judge' ? '.pdf,image/*' : '.pdf'} />
-          {file && <div className="small mt-2">Selected: {file.name} ({Math.round(file.size / 1024)} KB)</div>}
-        </div>
+                  {file && <div className="small mt-2">Selected: {file.name} ({Math.round(file.size / 1024)} KB)</div>}
+                </div>
 
-        <div className="d-flex gap-2 mb-3">
-          <button type="submit" className="btn btn-primary" disabled={loading}>{loading ? 'Uploading...' : 'Upload'}</button>
-          <button type="button" className="btn btn-outline-secondary" onClick={() => navigate(-1)} disabled={loading}>Cancel</button>
-        </div>
+                <div className="mb-3">
+                  <label className="form-label">Thumbnail (optional)</label>
+                  <input className="form-control" type="file" onChange={handleThumbnailChange} accept="image/*" />
+                  {thumbnailPreview && (
+                    <div className="mt-2">
+                      <img src={thumbnailPreview} alt="Thumbnail preview" style={{ maxWidth: 160, maxHeight: 120, objectFit: 'cover' }} />
+                    </div>
+                  )}
+                </div>
+
+                <div className="d-flex gap-2 mb-3">
+                  <button type="submit" className="btn btn-primary" disabled={loading}>{loading ? 'Uploading...' : 'Upload'}</button>
+                  <button type="button" className="btn btn-outline-secondary" onClick={closeModal} disabled={loading}>Cancel</button>
+                </div>
 
         {loading && (
           <div className="progress mb-2">
@@ -255,7 +387,12 @@ export default function Upload() {
 
         {error && <div className="alert alert-danger">{error}</div>}
         {success && <div className="alert alert-success">{success}</div>}
-      </form>
-    </main>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div className="modal-backdrop show" />
+    </>
   );
 }

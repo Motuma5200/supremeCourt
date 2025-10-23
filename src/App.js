@@ -16,6 +16,7 @@ const About = React.lazy(() => import('./pages/about/About.jsx'));
 const DocumentViewer = React.lazy(() => import('./pages/DocumentViewer.jsx'));
 const Upload = React.lazy(() => import('./pages/upload/Upload.jsx'));
 const NotFound = React.lazy(() => import('./pages/notFound/NotFound.jsx'));
+const Admin = React.lazy(()=> import('./pages/admin/Admin.jsx'))
 
 function App() {
   return (
@@ -32,6 +33,7 @@ function App() {
               <Route path="/judges" element={<Judges />} />
               <Route path="/about" element={<About />} />
               <Route path="/books" element={<Books />} />
+              <Route path="/admin" element={<Admin />} />
               <Route
                 path="/doc/:id"
                 element={
@@ -43,7 +45,7 @@ function App() {
               <Route
                 path="/upload"
                 element={
-                  <ProtectedRoute>
+                  <ProtectedRoute roles={[ 'admin', 'librarian' ]}>
                     <Upload />
                   </ProtectedRoute>
                 }
