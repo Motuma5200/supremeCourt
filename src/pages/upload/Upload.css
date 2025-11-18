@@ -1,0 +1,94 @@
+.upload-root {
+  padding: 24px;
+  max-width: 880px;
+  margin: 0 auto;
+}
+
+.upload-root h2 {
+  margin-bottom: 12px;
+}
+
+.upload-form {
+  background: #fff;
+  border: 1px solid #e6eef6;
+  padding: 18px;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(14, 45, 66, 0.04);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.field span {
+  font-size: 13px;
+  color: #234;
+  margin-bottom: 6px;
+}
+
+.field input[type="text"], .field input[type="date"], .field input, .field select, .field textarea {
+  padding: 10px 12px;
+  border: 1px solid #dfe9f2;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.file-meta {
+  margin-top: 6px;
+  font-size: 13px;
+  color: #466;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.btn {
+  padding: 8px 12px;
+  background: #0b84ff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid #cdd9e6;
+  color: #123;
+}
+
+.progress {
+  margin-top: 12px;
+  position: relative;
+  height: 16px;
+  background: #f4f8fb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #0b84ff, #0066cc);
+  width: 0;
+  transition: width 200ms ease;
+}
+
+.progress-label {
+  position: absolute;
+  right: 8px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  color: white;
+  font-size: 12px;
+}
+
+.msg { margin-top: 12px; padding: 10px; border-radius: 6px; }
+.msg-error { background: #fff0f0; color: #9b1c1c; border: 1px solid #f5c2c2; }
+.msg-success { background: #f0fff6; color: #0b6b3a; border: 1px solid #bfe6c8; }

@@ -1,0 +1,107 @@
+/* Home page styles */
+.home-root { 
+    font-family: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+     color: #1f2937; 
+    }
+
+.hero { background: linear-gradient(90deg, rgba(0,43,89,0.95) 0%, rgba(0,43,89,0.9) 100%);
+     color: #fff; padding: 48px 16px; }
+.hero-inner { 
+    max-width: 1100px;
+    margin: 0 auto; 
+    display: flex; 
+    flex-direction: 
+    column; gap: 20px;
+      }
+.hero-brand { 
+    display: flex; 
+    gap: 12px; 
+    align-items: center; }
+.hero-logo { 
+    height: 56px; 
+    width: 56px; 
+    object-fit: contain; 
+    border-radius: 25%; /* rounded title logo */ }
+.hero h1 { 
+    margin: 0; 
+    font-size: 1.6rem; }
+.tagline { 
+    margin: 4px 0 0 0; 
+    opacity: 0.92; }
+
+.search-form { 
+    display: flex; 
+    gap: 8px; 
+    max-width: 900px; 
+    width: 100%; }
+.search-input { 
+    flex: 1 1 auto; 
+    padding: 12px 14px; 
+    border-radius: 8px; 
+    border: none; 
+    font-size: 1rem; }
+.search-button { 
+    background: #067692; 
+    border: none; 
+    padding: 12px 18px; 
+    border-radius: 8px; 
+    font-weight: 700; 
+    cursor: pointer; }
+
+.hero-actions { 
+    display: flex; 
+    gap: 12px; }
+.btn { 
+    padding: 8px 12px; 
+    border-radius: 8px; 
+    text-decoration: none; 
+    color: inherit; 
+    background: rgba(255,255,255,0.08); }
+.btn-outlined { 
+    border: 1px solid rgba(255,255,255,0.16); }
+.btn-ghost { 
+    background: transparent; 
+    border: 1px solid rgba(255,255,255,0.06);
+     }
+.btn-sm { padding: 6px 10px; font-size: 0.95rem; }
+
+.features { 
+    max-width: 1100px; 
+    margin: 28px auto; 
+    display: grid; 
+    grid-template-columns: repeat(3,1fr); 
+    gap: 16px; 
+    padding: 0 16px; }
+.feature { 
+    background: #fff; 
+    padding: 18px; 
+    border-radius: 8px; 
+    box-shadow: 0 6px 18px rgba(11,61,145,0.06); }
+.feature h3 { margin-top: 0; }
+
+.recent { 
+    max-width: 1100px; 
+    margin: 28px auto; 
+    padding: 0 16px; }
+.recent-item { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 12px 14px; 
+    border-bottom: 1px solid #eef2f7; }
+.recent-title { 
+    font-weight: 600; 
+    color: #0b3d91; 
+    text-decoration: none; }
+.muted {
+     color: #6b7280; 
+     font-size: 0.9rem; }
+
+
+
+@media (max-width: 880px) {
+  .features { grid-template-columns: 1fr; }
+  .hero-inner { gap: 12px; }
+  .search-form { flex-direction: column; }
+  .navbar-links { display: none; }
+}

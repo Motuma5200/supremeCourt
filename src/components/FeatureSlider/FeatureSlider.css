@@ -1,0 +1,43 @@
+.feature-slider-wrap {
+  width: 100%;
+}
+.feature-slider {
+  overflow-x: scroll;
+  scroll-behavior: smooth;
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1rem;
+
+  /* Hide scrollbar for all browsers */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE 10+ */
+}
+
+.feature-slider::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Edge */
+}
+
+.feature-slide {
+  scroll-snap-align: start;
+  /* each slide should take up the full page width divided by perView; we use percentages for 3/2/1 views */
+  flex: 0 0 calc(33.333% - 16px);
+  min-width: calc(33.333% - 16px);
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-around; /* space content inside the card */
+}
+
+/* medium: 2 per view */
+@media (max-width: 1200px) and (min-width: 768px) {
+  .feature-slide { flex: 0 0 calc(50% - 16px); min-width: calc(50% - 16px); }
+}
+
+/* small: 1 per view */
+@media (max-width: 767px) {
+  .feature-slide { flex: 0 0 calc(100% - 16px); min-width: calc(100% - 16px); }
+}
+
+/* Optional: hide default scrollbar in WebKit */
+.feature-slider::-webkit-scrollbar { height: 10px; }
+.feature-slider::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 6px; }

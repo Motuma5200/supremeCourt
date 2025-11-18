@@ -1,0 +1,76 @@
+.notfound-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 120px); /* allow for header/footer height */
+  padding: 40px 16px;
+  background: linear-gradient(135deg, #f7fbff 0%, #eef6fb 100%);
+}
+
+.notfound-card {
+  max-width: 720px;
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(22, 60, 80, 0.08);
+  padding: 48px 36px;
+  text-align: center;
+  border: 1px solid rgba(20, 40, 60, 0.04);
+}
+
+.notfound-code {
+  font-size: 84px;
+  line-height: 1;
+  margin: 0;
+  color: #0b4f6c;
+  font-weight: 700;
+}
+
+.notfound-title {
+  font-size: 28px;
+  margin: 12px 0 8px;
+  color: #102a43;
+}
+
+.notfound-message {
+  color: #486581;
+  margin: 0 0 20px;
+  font-size: 16px;
+}
+
+.notfound-button {
+  display: inline-block;
+  padding: 10px 18px;
+  font-size: 15px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #0b84ff 0%, #0066cc 100%);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(11, 132, 255, 0.16);
+  transition: transform 120ms ease, box-shadow 120ms ease, opacity 120ms ease;
+}
+
+.notfound-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(11, 132, 255, 0.18);
+}
+
+.notfound-button:active {
+  transform: translateY(0);
+  opacity: 0.95;
+}
+
+@media (max-width: 520px) {
+  .notfound-card {
+    padding: 28px 18px;
+  }
+
+  .notfound-code {
+    font-size: 64px;
+  }
+
+  .notfound-title {
+    font-size: 22px;
+  }
+}

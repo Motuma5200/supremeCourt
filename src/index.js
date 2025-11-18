@@ -1,6 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import './index.css';
+// Using Bootstrap for global styling; index.css removed
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 

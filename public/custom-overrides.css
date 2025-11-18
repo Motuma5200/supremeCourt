@@ -1,0 +1,364 @@
+/* Custom overrides sourced from the original site's compiled CSS
+   Loaded after Bootstrap so these rules take precedence where needed */
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&display=swap');
+
+/* Base / index.css rules */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #f7f9fa;
+  color: #222;
+  min-height: 100vh;
+}
+
+/* App container */
+.app-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+}
+
+/* Headings and links */
+h1, h2, h3, h4, h5, h6 {
+    margin-bottom: 16px;
+     font-weight: 600; }
+
+a {
+   color: #1565c0; 
+   text-decoration: none; 
+   transition: color 0.2s; 
+  }
+a:hover {
+   color: #5479b4; 
+   text-decoration: underline; }
+
+/* Buttons */
+button {
+  background: #1a237e;
+  color: #fff;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+}
+button:hover { background: #3949ab; }
+
+/* Navbar overrides (note: these intentionally override Bootstrap defaults) */
+.navbar {
+  background-color: #002b59 !important; /* deep SCO-like blue */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 0.8rem 2rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+  font-family: 'Montserrat', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+.navbar .links { 
+    color: #ffffff; 
+    font-weight: 700;
+     display:flex; 
+     align-items:center; 
+     gap:8px; 
+     text-decoration:none; 
+    }
+.navbar .navbar-links {
+   display: flex; 
+   gap: 12px; 
+   margin: 0; 
+   padding: 0; 
+   list-style: none; 
+   align-items: center; 
+  }
+.navbar .navbar-links a {
+  color: rgba(255,255,255,0.9);
+  padding: 8px 12px;
+  border-radius: 6px;
+  display: inline-block;
+  transition: background-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+.navbar .navbar-links a:hover,
+.navbar .navbar-links a:focus {
+  color: #ffffff;
+  background-color: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+  outline: none;
+}
+.navbar .navbar-links a.active {
+  color: #ffffff;
+  background-color: rgba(255,255,255,0.12);
+}
+
+/* Footer */
+.site-footer {
+  background: #f8fafc;
+  border-top: 1px solid #e6eef7;
+  padding: 28px 16px 12px;
+  color: #263238;
+  box-shadow: 0 -8px 20px rgba(2,6,23,0.06);
+  transition: box-shadow 240ms ease, transform 240ms ease;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.footer-brand { display:flex; gap:12px; align-items:center }
+.footer-logo { height:44px; width:44px; object-fit:contain; border-radius:6px }
+.footer-title { font-weight:700 }
+.footer-sub { color:#6b7280; font-size:0.95rem }
+.footer-links { display:flex; gap:14px }
+.footer-links a { color:#0b3d91; text-decoration:none; font-weight:600 }
+.footer-social img { height:22px; width:22px; margin-left:8px }
+.footer-bottom { max-width:1100px; margin:12px auto 0; color:#8a9398; font-size:0.9rem; }
+
+/* Small viewport adjustments */
+@media (max-width: 768px) {
+  .app-container { padding: 12px; margin: 16px; }
+}
+@media (max-width: 720px) {
+  .footer-inner{ flex-direction:column; align-items:flex-start }
+  .footer-links{ order:3; width:100%; justify-content:flex-start }
+  .footer-social{ order:2 }
+  .navbar .navbar-links { flex-direction: column; gap: 8px; }
+}
+/* Custom overrides copied from the live site (start small and expand as needed) */
+
+/* Typography */
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  color: #222;
+}
+
+/* Navbar brand styling */
+.navbar-brand span {
+  letter-spacing: 0.04em;
+}
+
+/* Footer tweaks */
+footer.bg-light {
+  background-color: #f8f9fa;
+}
+
+/* Buttons hover styles similar to the live site */
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+}
+
+/* Link hover underlines */
+a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+}
+
+/* Card subtle shadow used on cards/lists */
+.card {
+  border: 1px solid #e9ecef;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* Small adjustments for viewer ratio border */
+.ratio iframe {
+  background: #fff;
+}
+
+/* Tiny responsive tweaks */
+@media (max-width: 576px) {
+  .navbar-brand img { width: 28px; height: 28px; }
+}
+
+/* Additional Bootstrap-specific overrides to match the source site
+   These target the actual classes used in the app's components (nav-link, navbar-brand, etc.)
+*/
+
+/* Make the navbar deep blue and links white (overrides bg-light) */
+nav.navbar {
+  background-color: #002b59 !important;
+  color: #ffffff;
+}
+
+nav.navbar .navbar-brand,
+nav.navbar .navbar-brand .fw-bold {
+  color: #ffffff !important;
+}
+
+/* nav-link styling to match hover/active from the live site */
+nav.navbar .nav-link {
+  color: rgba(255,255,255,0.92) !important;
+  padding: .45rem .7rem;
+  border-radius: 6px;
+  transition: background-color .12s ease, color .12s ease, transform .12s ease;
+}
+
+nav.navbar .nav-link:hover,
+nav.navbar .nav-link:focus {
+  color: #ffffff !important;
+  background-color: rgba(255,255,255,0.06) !important;
+  transform: translateY(-2px);
+}
+
+nav.navbar .nav-link.active {
+  color: #ffffff !important;
+  background-color: rgba(255,255,255,0.10) !important;
+  font-weight: 700;
+}
+
+/* Toggler button color when visible */
+nav.navbar .navbar-toggler {
+  border-color: rgba(255,255,255,0.12);
+}
+nav.navbar .navbar-toggler .navbar-toggler-icon {
+  filter: invert(1) brightness(2);
+}
+
+/* Increase specificity for button colors to override Bootstrap where necessary */
+.btn-primary {
+  background-color: #0d6efd !important;
+  border-color: #0d6efd !important;
+}
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #0b5ed7 !important;
+  border-color: #0a58ca !important;
+}
+
+/* Subtle elevation on hover for actionable cards */
+.card:hover {
+  transform: translateY(-4px);
+  transition: transform .18s ease, box-shadow .18s ease;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+}
+
+/* Ensure footer links match the style */
+footer a { color: #ffffff; }
+footer.bg-light { background-color: #081a3a !important; color: rgba(255,255,255,0.9); }
+footer a:hover { color: #d5e6ff; }
+
+/* Utility: ensure override precedence on some tricky selectors */
+body nav.navbar .nav-link:hover { color: #fff !important; }
+
+/* --- Home page specific styles (appended from src/pages/home/Home.css) --- */
+.home-root { 
+  font-family: 'Montserrat', 'Segoe UI', Roboto, Arial, sans-serif;
+   color: #1f2937; 
+}
+
+.hero { background: linear-gradient(90deg, rgba(0,43,89,0.95) 0%, rgba(0,43,89,0.9) 100%);
+   color: #fff; padding: 48px 16px; }
+.hero-inner { 
+  max-width: 1100px;
+  margin: 0 auto; 
+  display: flex; 
+  flex-direction: 
+  column; gap: 20px;
+    }
+.hero-brand { 
+  display: flex; 
+  gap: 12px; 
+  align-items: center; }
+.hero-logo { 
+  height: 56px; 
+  width: 56px; 
+  object-fit: contain; 
+  border-radius: 25%; /* rounded title logo */ }
+.hero h1 { 
+  margin: 0; 
+  font-size: 1.6rem; }
+.tagline { 
+  margin: 4px 0 0 0; 
+  opacity: 0.92; }
+
+.search-form { 
+  display: flex; 
+  gap: 8px; 
+  max-width: 900px; 
+  width: 100%; }
+.search-input { 
+  flex: 1 1 auto; 
+  padding: 12px 14px; 
+  border-radius: 8px; 
+  border: none; 
+  font-size: 1rem; }
+.search-button { 
+  background: #067692; 
+  border: none; 
+  padding: 12px 18px; 
+  border-radius: 8px; 
+  font-size: 1rem;
+  font-weight: 700; 
+  cursor: pointer; }
+
+.hero-actions { 
+  display: flex; 
+  gap: 12px; }
+.btn { 
+  padding: 8px 12px; 
+  border-radius: 8px; 
+  text-decoration: none; 
+  color: inherit; 
+  background: rgba(255,255,255,0.08); }
+.btn-outlined { 
+  border: 1px solid rgba(255,255,255,0.16); }
+.btn-ghost { 
+  background: transparent; 
+  border: 1px solid rgba(255,255,255,0.06);
+   }
+.btn-sm { padding: 6px 10px;
+       font-size: 0.95rem; }
+
+.features { 
+  max-width: 1100px; 
+  margin: 28px auto; 
+  display: grid; 
+  grid-template-columns: repeat(3,1fr); 
+  gap: 16px; 
+  padding: 0 16px; }
+.feature { 
+  background: #fff; 
+  padding: 18px; 
+  border-radius: 8px; 
+  box-shadow: 0 6px 18px rgba(11,61,145,0.06); }
+.feature h3 { margin-top: 0; }
+
+.recent { 
+  padding: 5px 16px;
+ background-color: #f0f1f2; }
+.recent-item { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: center; 
+  padding: 12px 14px; 
+  border-bottom: 1px solid #eef2f7; }
+.recent-title { 
+  font-weight: 600; 
+  color: #0b3d91; 
+  text-decoration: none; }
+.muted {
+   color: #6b7280; 
+   font-size: 0.9rem; }
+
+
+
+@media (max-width: 880px) {
+  .features { grid-template-columns: 1fr; }
+  .hero-inner { gap: 12px; }
+  .search-form { flex-direction: column; }
+  .navbar-links { display: none; }
+}
+
+/* End Home.css append */
+
